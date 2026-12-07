@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#14322d">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <title>弦上山水｜雙手互動古箏教室</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 水墨雅韻頁首 -->
+  <header class="hero">
+    <div class="hero-ink" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-title-group">
+        <span class="seal" aria-hidden="true">箏</span>
+        <div>
+          <small class="eyebrow">GUZHENG STUDIO · 二十一弦互動古箏</small>
+          <h1>弦上山水</h1>
+          <p class="subtitle">手機・平板雙手多指觸控｜曲譜發光引導・歌詞同步導唱</p>
+        </div>
+      </div>
+      <nav class="hero-nav" aria-label="快速跳轉">
+        <a href="#play-studio" class="nav-pill active">演奏台</a>
+        <a href="#practice-studio" class="nav-pill">歌曲引導</a>
+        <a href="#tools-grid" class="nav-pill">和弦・調音</a>
+        <a href="#custom-studio" class="nav-pill">自訂曲譜</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01 主演奏台（支援全螢幕雙手橫向模式） -->
+    <section id="play-studio" class="card studio-card">
+      <div class="studio-topbar">
+        <div class="seg-group" role="group" aria-label="演奏視角">
+          <button id="view-2d" class="seg-btn active" type="button">雙手觸控盤</button>
+          <button id="view-3d" class="seg-btn" type="button">3D 琴身</button>
+        </div>
+
+        <div class="seg-group" role="group" aria-label="左手模式">
+          <button id="mode-dual" class="seg-btn active" type="button" title="左右兩側皆可直接撥弦，適合雙手合奏">雙手彈奏</button>
+          <button id="mode-bend" class="seg-btn" type="button" title="按住雁柱左側壓弦可滑音與揉弦">左手按滑音</button>
+        </div>
+
+        <div class="toolbar-controls">
+          <select id="range-preset" aria-label="琴弦顯示範圍" title="調整顯示弦數（手機建議常用 12 弦）">
+            <option value="1,21">全 21 弦</option>
+            <option value="6,17" selected>常用 12 弦 (6–17)</option>
+            <option value="1,12">高音區 (1–12)</option>
+            <option value="10,21">低音區 (10–21)</option>
+          </select>
+
+          <button id="btn-tremolo" class="chip-btn" type="button" title="長按右側琴弦自動快速連撥">搖指</button>
+          <button id="btn-gliss-up" class="chip-btn" type="button" title="上行刮奏裝飾音">上刮</button>
+          <button id="btn-gliss-down" class="chip-btn" type="button" title="下行刮奏裝飾音">下刮</button>
+          <button id="btn-record" class="chip-btn" type="button" title="錄製你的演奏">● 錄音</button>
+          <button id="btn-replay" class="chip-btn" type="button" disabled title="回放剛才的錄音">▶ 回放</button>
+          <button id="btn-fullscreen" class="chip-btn primary-chip" type="button">⛶ 全螢幕雙手</button>
+        </div>
+      </div>
+
+      <!-- 歌詞導唱與互動引導條（全螢幕時也會保留在琴盤上方） -->
+      <div id="karaoke-bar" class="karaoke-bar">
+        <div class="karaoke-head">
+          <div class="karaoke-song-info">
+            <span id="k-song-title" class="k-title">茉莉花</span>
+            <span id="k-mode-badge" class="k-badge">自由彈奏</span>
+            <span id="k-progress" class="k-meta">準備就緒</span>
+            <span id="k-combo" class="k-combo hidden">連擊 0</span>
+          </div>
+          <div class="karaoke-actions">
+            <button id="k-btn-guide" class="mini-btn accent" type="button">✦ 跟彈引導</button>
+            <button id="k-btn-demo" class="mini-btn" type="button">▶ 示範導唱</button>
+            <button id="k-btn-sing" class="mini-btn active" type="button" title="開啟或關閉柔和導唱旋律提示音">♪ 導唱音</button>
+            <button id="k-btn-stop" class="mini-btn" type="button">■ 停止</button>
+          </div>
+        </div>
+        <div class="karaoke-lyrics">
+          <div id="k-line-current" class="k-line-current" aria-live="polite">
+            <span class="k-placeholder">選擇下方曲目，點擊「✦ 跟彈引導」或「▶ 示範導唱」開始彈唱</span>
+          </div>
+          <div id="k-line-next" class="k-line-next"></div>
+        </div>
+      </div>
+
+      <!-- 2D 多指雙手觸控演奏盤 -->
+      <div id="board-wrap" class="board-wrap">
+        <canvas id="guzheng-canvas"></canvas>
+      </div>
+
+      <!-- 3D 鑑賞視角（切換時才載入） -->
+      <div id="stage-3d" class="stage-3d hidden">
+        <span id="status-3d" class="status-pill">載入 3D 琴身中…</span>
+        <button id="reset-3d" class="reset-3d-btn" type="button">回到全景</button>
+      </div>
+
+      <!-- 音色與調式即時控制列 -->
+      <div class="studio-footer">
+        <div id="note-readout" class="note-readout" aria-live="polite">
+          <span class="dot-indicator"></span>
+          <span>輕觸或滑動琴弦開始彈奏（支援多指同時觸控）</span>
+        </div>
+
+        <div class="audio-controls">
+          <label class="ctrl-item">
+            <span>調式</span>
+            <select id="key">
+              <option value="D" selected>D 調</option>
+              <option value="G">G 調</option>
+              <option value="C">C 調</option>
+              <option value="A">A 調</option>
+              <option value="F">F 調</option>
+            </select>
+          </label>
+          <label class="ctrl-item">
+            <span>音色</span>
+            <select id="tone">
+              <option value="pluck" selected>古箏雅韻</option>
+              <option value="soft">柔絲清弦</option>
+              <option value="bell">玉磐清鈴</option>
+              <option value="bright">明亮義甲</option>
+            </select>
+          </label>
+          <label class="ctrl-item">
+            <span>標示</span>
+            <select id="label-mode">
+              <option value="jianpu" selected>簡譜</option>
+              <option value="note">音名</option>
+              <option value="minimal">精簡</option>
+            </select>
+          </label>
+          <label class="ctrl-item range-ctrl">
+            <span>殘響</span>
+            <input id="reverb" type="range" min="0" max="100" value="35">
+          </label>
+          <label class="ctrl-item range-ctrl">
+            <span>音量</span>
+            <input id="vol" type="range" min="0" max="100" value="70">
+          </label>
+        </div>
+      </div>
+
+      <!-- 快捷 21 弦按鍵列（可折疊，方便鍵盤/單點使用者） -->
+      <details class="quick-strings-drawer">
+        <summary>展開 21 弦快捷音位表（1 弦最高音 ～ 21 弦最低音）</summary>
+        <div id="strings" class="strings-grid"></div>
+      </details>
+    </section>
+
+    <!-- 02 歌曲引導練習與歌詞導唱教室 -->
+    <section id="practice-studio" class="card">
+      <div class="section-head">
+        <div>
+          <span class="sec-num">01</span>
+          <h2>歌曲引導練習與歌詞導唱</h2>
+        </div>
+        <p class="sec-desc">點選曲目立即載入，支援「等待彈對才前進」互動跟彈、左右手分練與卡拉OK逐字導唱。</p>
+      </div>
+
+      <!-- 精選曲目卡片 -->
+      <div id="song-cards" class="song-cards"></div>
+
+      <!-- 練習參數控制列 -->
+      <div class="practice-controls">
+        <div class="seg-group" role="group" aria-label="練習手別">
+          <button class="seg-btn hand-filter active" data-hand="both" type="button">雙手合奏</button>
+          <button class="seg-btn hand-filter" data-hand="right" type="button">只練右手 (旋律)</button>
+          <button class="seg-btn hand-filter" data-hand="left" type="button">只練左手 (伴奏)</button>
+        </div>
+
+        <label class="ctrl-item">
+          <span>速度</span>
+          <input id="bpm" type="range" min="45" max="140" value="78">
+          <strong id="bpm-val">78</strong> <small>BPM</small>
+        </label>
+
+        <div class="practice-btns">
+          <button id="btn-guide" class="btn primary" type="button">✦ 開始互動跟彈</button>
+          <button id="btn-rhythm" class="btn secondary" type="button">♫ 節奏跟彈</button>
+          <button id="btn-demo" class="btn" type="button">▶ 自動示範導唱</button>
+          <button id="btn-metro" class="btn" type="button">節拍器</button>
+          <button id="btn-stop" class="btn ghost" type="button">停止</button>
+        </div>
+      </div>
+
+      <!-- 互動簡譜與弦號譜面 -->
+      <div class="score-legend">
+        <span><i class="swatch right-swatch"></i>右手主旋律（紅金色靶點）</span>
+        <span><i class="swatch left-swatch"></i>左手低音伴奏（翡翠綠靶點）</span>
+        <span class="legend-tip">點擊譜面任一音符可試聽並跳轉</span>
+      </div>
+      <div id="score" class="score-ribbon"></div>
+    </section>
+
+    <!-- 03 和弦伴奏墊 + 高精度調音器 -->
+    <div id="tools-grid" class="two-col-grid">
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <span class="sec-num">02</span>
+            <h2>和弦與琶音伴奏墊</h2>
+          </div>
+          <div class="seg-group small">
+            <button id="chord-arp" class="seg-btn active" type="button">古箏琶音</button>
+            <button id="chord-block" class="seg-btn" type="button">柱式和弦</button>
+          </div>
+        </div>
+        <p class="sec-desc">以目前調式主音為基準，一鍵觸發流暢古箏琶音或和聲伴奏。</p>
+        <div id="chords" class="chords-grid"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <span class="sec-num">03</span>
+            <h2>實體古箏調音器</h2>
+          </div>
+          <span class="pill-tag">A4 = 440 Hz</span>
+        </div>
+        <p class="sec-desc">選擇目標弦並開啟麥克風，或點擊播放標準參考音（完全本機運算，不上傳錄音）。</p>
+
+        <div class="tuner-controls">
+          <select id="target" aria-label="目標調音弦"></select>
+          <button id="ref" class="btn" type="button">播放標準音</button>
+          <button id="mic" class="btn primary" type="button">開啟麥克風</button>
+        </div>
+
+        <div class="tuner-display">
+          <div id="pitch" class="pitch-value">尚未啟動</div>
+          <div class="tuner-gauge">
+            <div class="gauge-scale">
+              <span>-50¢ 偏低</span>
+              <span class="center-mark">準音</span>
+              <span>+50¢ 偏高</span>
+            </div>
+            <div class="gauge-track">
+              <div class="gauge-safe-zone"></div>
+              <div id="tuner-needle" class="gauge-needle"></div>
+            </div>
+          </div>
+          <p id="cents" class="cents-text">等待開始偵測音高</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- 04 自訂曲譜 + 雙手彈奏技巧指南 -->
+    <div id="custom-studio" class="two-col-grid">
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <span class="sec-num">04</span>
+            <h2>自訂曲譜與歌詞工作坊</h2>
+          </div>
+        </div>
+        <p class="sec-desc">
+          每行輸入 <code>弦號,拍數</code> 或 <code>右手弦+左手弦,拍數,歌詞</code>（弦號 1–21，拍數 0.25–8）。
+        </p>
+        <textarea id="custom" rows="5" placeholder="14+19,1,好&#10;14,0.5,一&#10;13,0.5,朵&#10;12,0.5,美&#10;11+16,1,麗"></textarea>
+        <div class="custom-actions">
+          <button id="load" class="btn primary" type="button">載入自訂曲譜</button>
+          <span id="feedback" class="feedback-msg" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <span class="sec-num">05</span>
+            <h2>手機・平板雙手彈奏指南</h2>
+          </div>
+        </div>
+        <ul class="guide-list">
+          <li><strong>橫向全螢幕演奏：</strong>點擊上方「⛶ 全螢幕雙手」，將手機或平板橫放，即可享有寬敞的雙手觸控琴盤與上方同步歌詞。</li>
+          <li><strong>雙手合奏 vs 左手按滑音：</strong>初學建議用「雙手彈奏」，左手彈左側低音伴奏、右手彈右側主旋律；進階可切換「左手按滑音」，右手撥弦同時左手壓弦產生滑音與揉弦（Fa / Ti）。</li>
+          <li><strong>滑指刮奏（Glissando）：</strong>手指垂直滑過多根琴弦即可演奏流暢的古箏刮奏，宛如高山流水。</li>
+          <li><strong>綠弦定位法則：</strong>綠色琴弦為五聲音階的 <strong>5 (Sol)</strong> 音（第 3、8、13、18 弦），幫助你快速找到八度位置。</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>弦上山水 · 新中式雙手互動古箏教室 · 支援 PWA 離線快取 · 音訊皆於本機即時合成</p>
+  </footer>
+
+  <script src="audio.js"></script>
+  <script type="module" src="main.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      navigator.serviceWorker.register('./sw.js').catch(console.warn);
+    }
+  </script>
+</body>
+</html>

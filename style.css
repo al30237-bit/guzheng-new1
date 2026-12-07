@@ -1,0 +1,1118 @@
+:root {
+  --jade-deep: #122e29;
+  --jade: #1b463e;
+  --jade-light: #2b6e60;
+  --jade-soft: #e6f0ec;
+  --paper: #f5efe3;
+  --paper-card: #fffdf8;
+  --paper-warm: #efe6d4;
+  --ink: #1f2a26;
+  --ink-muted: #5a6b63;
+  --gold: #c69a52;
+  --gold-light: #ebd29b;
+  --cinnabar: #b83d2a;
+  --cinnabar-soft: #faeae6;
+  --border: #dfd5c2;
+  --shadow: 0 10px 28px rgba(20, 46, 41, 0.08);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(198, 154, 82, 0.09), transparent 36%),
+    radial-gradient(circle at 88% 24%, rgba(27, 70, 62, 0.07), transparent 40%);
+  color: var(--ink);
+  font-family: "Noto Sans TC", system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ===== 頁首水墨區 ===== */
+.hero {
+  position: relative;
+  background: linear-gradient(135deg, #102a25 0%, #19423a 58%, #215247 100%);
+  color: #f8f4ea;
+  border-bottom: 4px solid var(--gold);
+  overflow: hidden;
+}
+
+.hero-ink {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  background:
+    radial-gradient(ellipse 65% 80% at 80% 100%, #e8cfa0 0%, transparent 65%),
+    radial-gradient(ellipse 50% 60% at 15% 110%, #4da188 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px clamp(14px, 4vw, 32px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hero-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.seal {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--cinnabar);
+  border: 2px solid rgba(255, 224, 180, 0.65);
+  color: #fffaf0;
+  font-family: "Noto Serif TC", serif;
+  font-weight: 900;
+  font-size: 26px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transform: rotate(-3deg);
+}
+
+.eyebrow {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--gold-light);
+  opacity: 0.9;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: "Noto Serif TC", serif;
+  font-size: clamp(24px, 4.2vw, 38px);
+  letter-spacing: 0.14em;
+  line-height: 1.15;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: rgba(248, 244, 234, 0.82);
+}
+
+.hero-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nav-pill {
+  text-decoration: none;
+  color: rgba(248, 244, 234, 0.88);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid rgba(235, 210, 155, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+  transition: all 0.2s ease;
+}
+
+.nav-pill:hover,
+.nav-pill.active {
+  background: var(--gold);
+  color: #142a25;
+  border-color: var(--gold);
+  font-weight: 700;
+}
+
+/* ===== 主內容版面 ===== */
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 18px clamp(10px, 3vw, 24px) 36px;
+  display: grid;
+  gap: 18px;
+}
+
+.card {
+  background: var(--paper-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(14px, 2.5vw, 22px);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.studio-card {
+  padding: clamp(10px, 2vw, 18px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ===== 全螢幕雙手演奏模式 ===== */
+.studio-card.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  border-radius: 0;
+  border: none;
+  margin: 0;
+  padding: 10px 12px;
+  background: #142823;
+  color: #f5efe3;
+  height: 100dvh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.studio-card.is-fullscreen .quick-strings-drawer {
+  display: none;
+}
+
+.studio-card.is-fullscreen .board-wrap,
+.studio-card.is-fullscreen .stage-3d {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+}
+
+.studio-card.is-fullscreen .studio-footer {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(235, 210, 155, 0.2);
+  color: #f5efe3;
+}
+
+.studio-card.is-fullscreen .note-readout {
+  color: var(--gold-light);
+}
+
+.studio-card.is-fullscreen .ctrl-item span {
+  color: rgba(245, 239, 227, 0.8);
+}
+
+/* ===== 頂部控制列 ===== */
+.studio-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.seg-group {
+  display: inline-flex;
+  background: var(--paper-warm);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-family: inherit;
+}
+
+.seg-btn.active {
+  background: var(--jade);
+  color: #fffdf7;
+  box-shadow: 0 2px 6px rgba(18, 46, 41, 0.25);
+}
+
+.toolbar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+select,
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+select {
+  border: 1px solid var(--border);
+  background: var(--paper-card);
+  color: var(--ink);
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.chip-btn {
+  border: 1px solid var(--border);
+  background: var(--paper-warm);
+  color: var(--jade-deep);
+  border-radius: 9px;
+  padding: 6px 11px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.chip-btn:hover:not(:disabled) {
+  border-color: var(--jade-light);
+  background: var(--jade-soft);
+}
+
+.chip-btn.active {
+  background: var(--cinnabar);
+  border-color: var(--cinnabar);
+  color: #fff;
+}
+
+.chip-btn.primary-chip {
+  background: var(--jade);
+  border-color: var(--jade);
+  color: #fffdf7;
+}
+
+.chip-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ===== 卡拉OK 歌詞導唱條 ===== */
+.karaoke-bar {
+  background: linear-gradient(135deg, #173630 0%, #1f4840 100%);
+  color: #f8f2e4;
+  border-radius: 14px;
+  padding: 10px 14px;
+  border: 1px solid rgba(198, 154, 82, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.karaoke-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.karaoke-song-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.k-title {
+  font-family: "Noto Serif TC", serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--gold-light);
+}
+
+.k-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.k-meta {
+  font-size: 12px;
+  color: rgba(248, 242, 228, 0.78);
+}
+
+.k-combo {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--cinnabar);
+  color: #fff;
+}
+
+.karaoke-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mini-btn {
+  border: 1px solid rgba(235, 210, 155, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8f2e4;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.mini-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.mini-btn.accent {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #142a25;
+}
+
+.mini-btn.active {
+  background: #2b7d66;
+  border-color: #53c7a2;
+  color: #fff;
+}
+
+.karaoke-lyrics {
+  text-align: center;
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.k-line-current {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 4px 8px;
+  font-family: "Noto Serif TC", serif;
+  font-size: clamp(18px, 3vw, 24px);
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+}
+
+.k-placeholder {
+  font-family: "Noto Sans TC", sans-serif;
+  font-size: 14px;
+  color: rgba(248, 242, 228, 0.76);
+}
+
+.k-char {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2px 4px;
+  border-radius: 8px;
+  transition: transform 0.18s ease, color 0.18s ease, background 0.18s ease;
+  color: rgba(248, 242, 228, 0.72);
+}
+
+.k-char .k-jp {
+  font-family: "Noto Sans TC", sans-serif;
+  font-size: 11px;
+  line-height: 1;
+  margin-bottom: 3px;
+  color: rgba(235, 210, 155, 0.7);
+}
+
+.k-char.done {
+  color: #7ee3be;
+}
+
+.k-char.active {
+  color: #fff;
+  background: rgba(198, 154, 82, 0.34);
+  transform: scale(1.16);
+  text-shadow: 0 0 12px rgba(235, 210, 155, 0.85);
+}
+
+.k-char.active .k-jp {
+  color: #ffe299;
+  font-weight: 700;
+}
+
+.k-line-next {
+  font-family: "Noto Serif TC", serif;
+  font-size: 13px;
+  color: rgba(248, 242, 228, 0.5);
+  min-height: 18px;
+}
+
+/* ===== 2D 古箏演奏盤與 3D 舞台 ===== */
+.board-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(310px, 52vh, 520px);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid #593420;
+  box-shadow: inset 0 0 28px rgba(36, 16, 6, 0.35), 0 8px 20px rgba(24, 42, 36, 0.16);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#guzheng-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.stage-3d {
+  position: relative;
+  width: 100%;
+  height: clamp(310px, 52vh, 520px);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ece7da;
+  border: 1px solid var(--border);
+  touch-action: none;
+}
+
+.stage-3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.status-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  background: rgba(18, 46, 41, 0.85);
+  color: #f8f4ea;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.reset-3d-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(18, 46, 41, 0.85);
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* ===== 底部音色列 ===== */
+.studio-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+}
+
+.note-readout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--jade);
+}
+
+.dot-indicator {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+}
+
+.audio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ctrl-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.range-ctrl input[type="range"] {
+  width: 78px;
+  accent-color: var(--jade);
+}
+
+/* ===== 21 弦快捷展開 ===== */
+.quick-strings-drawer {
+  border-top: 1px dashed var(--border);
+  padding-top: 8px;
+}
+
+.quick-strings-drawer summary {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.strings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.strings-grid button {
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 7px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.strings-grid button.green-str {
+  border-color: #3da076;
+  background: #eaf6f0;
+  color: #16593f;
+}
+
+.strings-grid button.active {
+  background: var(--jade);
+  color: #fff;
+  transform: scale(0.96);
+}
+
+/* ===== 區塊標題 ===== */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.section-head > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sec-num {
+  font-family: "Noto Serif TC", serif;
+  font-weight: 900;
+  font-size: 14px;
+  color: var(--gold);
+  background: var(--jade-deep);
+  padding: 3px 9px;
+  border-radius: 8px;
+}
+
+h2 {
+  margin: 0;
+  font-family: "Noto Serif TC", serif;
+  font-size: 20px;
+  color: var(--jade-deep);
+}
+
+.sec-desc {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+/* ===== 精選曲目卡片 ===== */
+.song-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.song-card {
+  text-align: left;
+  border: 1.5px solid var(--border);
+  background: var(--paper);
+  border-radius: 13px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.song-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(18, 46, 41, 0.08);
+}
+
+.song-card.active {
+  background: linear-gradient(135deg, #173932, #204d44);
+  border-color: var(--gold);
+  color: #fffdf7;
+}
+
+.song-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.song-card-title {
+  font-family: "Noto Serif TC", serif;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.song-card-level {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(198, 154, 82, 0.2);
+  color: var(--jade);
+}
+
+.song-card.active .song-card-level {
+  background: rgba(235, 210, 155, 0.22);
+  color: var(--gold-light);
+}
+
+.song-card-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.song-card.active .song-card-sub {
+  color: rgba(248, 244, 234, 0.78);
+}
+
+/* ===== 練習控制與譜面 ===== */
+.practice-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+.practice-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btn {
+  border: 1px solid var(--border);
+  background: var(--paper-card);
+  color: var(--jade-deep);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.btn:hover {
+  border-color: var(--jade-light);
+  background: var(--jade-soft);
+}
+
+.btn.primary {
+  background: var(--jade);
+  border-color: var(--jade);
+  color: #fffdf7;
+}
+
+.btn.primary:hover {
+  background: var(--jade-light);
+}
+
+.btn.secondary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #162e28;
+}
+
+.btn.ghost {
+  background: transparent;
+}
+
+.score-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.right-swatch {
+  background: var(--cinnabar);
+}
+
+.left-swatch {
+  background: #1f8a67;
+}
+
+.legend-tip {
+  margin-left: auto;
+  font-style: italic;
+}
+
+.score-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 4px 2px;
+}
+
+.score-note {
+  min-width: 58px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  border-radius: 10px;
+  padding: 6px 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: all 0.16s ease;
+}
+
+.score-note .sn-lyric {
+  font-family: "Noto Serif TC", serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.score-note .sn-strings {
+  font-size: 11px;
+  display: flex;
+  gap: 4px;
+}
+
+.sn-r {
+  color: var(--cinnabar);
+  font-weight: 700;
+}
+
+.sn-l {
+  color: #1d7d5e;
+  font-weight: 700;
+}
+
+.score-note.active {
+  background: var(--jade);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(18, 46, 41, 0.25);
+}
+
+.score-note.active .sn-lyric,
+.score-note.active .sn-r,
+.score-note.active .sn-l {
+  color: #fffdf7;
+}
+
+/* ===== 兩欄工具區 ===== */
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.chords-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+  gap: 8px;
+}
+
+.chord-btn {
+  border: 1px solid var(--border);
+  background: var(--paper);
+  border-radius: 11px;
+  padding: 10px 8px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.16s ease;
+}
+
+.chord-btn strong {
+  display: block;
+  font-size: 14px;
+  color: var(--jade-deep);
+}
+
+.chord-btn small {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.chord-btn:hover,
+.chord-btn.active {
+  background: var(--jade);
+  border-color: var(--jade);
+}
+
+.chord-btn:hover strong,
+.chord-btn:hover small,
+.chord-btn.active strong,
+.chord-btn.active small {
+  color: #fffdf7;
+}
+
+/* ===== 調音器 ===== */
+.pill-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--jade-soft);
+  color: var(--jade);
+}
+
+.tuner-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tuner-display {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+}
+
+.pitch-value {
+  font-family: "Noto Serif TC", serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--jade-deep);
+}
+
+.tuner-gauge {
+  margin: 12px 0 8px;
+}
+
+.gauge-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.gauge-scale .center-mark {
+  color: #1f8a67;
+  font-weight: 700;
+}
+
+.gauge-track {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: #e3dac8;
+  overflow: hidden;
+}
+
+.gauge-safe-zone {
+  position: absolute;
+  left: 42%;
+  width: 16%;
+  top: 0;
+  bottom: 0;
+  background: rgba(31, 138, 103, 0.25);
+}
+
+.gauge-needle {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  bottom: -2px;
+  width: 6px;
+  border-radius: 4px;
+  background: var(--cinnabar);
+  transform: translateX(-50%);
+  transition: left 0.12s ease, background 0.12s ease;
+}
+
+.gauge-needle.in-tune {
+  background: #1f8a67;
+}
+
+.cents-text {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* ===== 自訂曲譜與指南 ===== */
+textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13.5px;
+  resize: vertical;
+}
+
+.custom-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.feedback-msg {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--jade);
+}
+
+.guide-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.guide-list strong {
+  color: var(--jade-deep);
+}
+
+code {
+  background: var(--paper-warm);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 12.5px;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 18px 16px 32px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ===== 手機與平板響應式 ===== */
+@media (max-width: 820px) {
+  .two-col-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-inner {
+    padding: 14px 14px;
+  }
+
+  .board-wrap,
+  .stage-3d {
+    height: clamp(290px, 50vh, 440px);
+  }
+
+  .legend-tip {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 540px) {
+  .hero-nav {
+    width: 100%;
+  }
+
+  .nav-pill {
+    flex: 1;
+    text-align: center;
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .studio-topbar {
+    gap: 6px;
+  }
+
+  .seg-btn {
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+
+  .chip-btn,
+  select {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+}
